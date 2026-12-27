@@ -1,7 +1,7 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class Login {
-    public static void main(String[] args) {
+    public static void main1(String[] args) {
         // Predefined credentials
         String validUsername = "admin";
         String validPassword = "password123";
