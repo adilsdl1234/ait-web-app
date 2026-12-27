@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@title | AIT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top left,#d4eee9,transparent 60%),#f4f5f9;color:#162f39;font:16px/1.5 system-ui}
+main{background:white;padding:clamp(24px,5vw,44px);width:min(100%,450px);border-radius:24px;box-shadow:0 20px 70px #153c4517}
+header{font-weight:800;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+header span{background:#087566;color:white;border-radius:12px;padding:5px 10px;font-size:20px}
+h1{letter-spacing:-1px;margin:24px 0 4px;font-size:30px}
+p{color:#536770;margin:0 0 20px;overflow-wrap:anywhere}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+label{display:block;font-size:14px;font-weight:600;margin-top:15px}
+input,button{font:inherit;width:100%;border-radius:10px;padding:12px 14px}
+input{margin-top:6px;border:1px solid #bfced2;font-size:16px}
+:focus-visible{outline:3px solid #58c7b7;outline-offset:2px}
+button{background:#087566;color:white;border:none;font-weight:650;cursor:pointer;margin-top:24px}
+button:hover{background:#065d52}
+nav{display:flex;background:#edf3f3;border-radius:12px;padding:4px;margin-top:24px}
+nav button{margin:0;background:transparent;color:#536770}
+nav button:hover{background:#dceae8}
+nav button[aria-pressed=true]{color:white;background:#087566}
+aside:empty,.logout nav,body:not(.logout) .signed{display:none}
+aside{padding:12px;background:#edf5fa;border-radius:8px;font-size:14px}
+</style>
+<body class="@action">
+<main>
+<header><span aria-hidden="true">&#9650;</span> AIT</header>
+<nav aria-label="Account options">
+<button type="button" data-mode="login">Login</button>
+<button type="button" data-mode="register">Register</button>
+</nav>
+<h1>@title</h1>
+<p class="signed">Welcome, @name!</p>
+<aside role="status">@message</aside>
+<form method="post">
+<input type="hidden" name="mode" value="@action">
+<input type="hidden" name="csrf" value="@csrf">
+<fieldset @fields>
+<fieldset class="extra" @extra>
+<label>Full name<input name="name" autocomplete="name" maxlength="80" required></label>
+</fieldset>
+<label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+<label>Password<input type="password" name="password" autocomplete="@password" minlength="8" maxlength="128" placeholder="At least 8 characters" required></label>
+<fieldset class="extra" @extra>
+<label>Confirm password<input type="password" name="confirm" autocomplete="new-password" maxlength="128" required></label>
+</fieldset>
+</fieldset>
+<button>@button</button>
+</form>
+</main>
+<script>
+const form = document.querySelector("form");
+const options = document.querySelectorAll("nav button");
+function selectMode(mode) {
+    const signup = mode === "register";
+    document.body.className = mode;
+    form.elements.mode.value = mode;
+    for (const button of options) {
+        button.setAttribute("aria-pressed", button.dataset.mode === mode);
+    }
+    for (const fields of form.querySelectorAll(".extra")) {
+        fields.disabled = fields.hidden = !signup;
+    }
+    form.elements.password.autocomplete = signup ? "new-password" : "current-password";
+    document.querySelector("h1").textContent = signup ? "Create account" : "Welcome back";
+    document.title = document.querySelector("h1").textContent + " | AIT";
+    form.querySelector("button").textContent = signup ? "Create account" : "Sign in";
+}
+if (form.elements.mode.value !== "logout") {
+    selectMode(form.elements.mode.value);
+    for (const button of options) {
+        button.onclick = () => {
+            if (button.dataset.mode === form.elements.mode.value) return;
+            document.querySelector("aside").textContent = "";
+            form.reset();
+            selectMode(button.dataset.mode);
+        };
+    }
+}
+</script>
+</body>
+</html>
