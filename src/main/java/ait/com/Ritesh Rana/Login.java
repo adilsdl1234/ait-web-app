@@ -1,27 +1,24 @@
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Scanner;
 
-public class LoginSystem {
+public class Login {
     public static void main(String[] args) {
-        // Store valid credentials (username -> password)
-        Map<String, String> users = new HashMap<>();
-        users.put("admin", "admin123");
-        users.put("student", "java2026");
+        // Predefined credentials
+        String validUsername = "admin";
+        String validPassword = "password123";
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter Username: ");
-        String username = scanner.nextLine().trim();
+        System.out.print("Enter username: ");
+        String inputUsername = scanner.nextLine();
 
-        System.out.print("Enter Password: ");
-        String password = scanner.nextLine();
+        System.out.print("Enter password: ");
+        String inputPassword = scanner.nextLine();
 
-        // Validate credentials
-        if (users.containsKey(username) && users.get(username).equals(password)) {
-            System.out.println("Login successful! Welcome, " + username + ".");
+        // Check if credentials matchgit
+        if (inputUsername.equalsIgnoreCase(validUsername) && inputPassword.equals(validPassword)) {
+            System.out.println("Login successful! Welcome, " + inputUsername + ".");
         } else {
-            System.out.println("Invalid username or password.");
+            System.out.println("Invalid username or password. Please try again.");
         }
 
         scanner.close();
