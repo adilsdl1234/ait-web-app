@@ -6,6 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.Set;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -20,7 +23,8 @@ import org.springframework.web.util.HtmlUtils;
 
 @Controller
 public class Register {
-    private record Account(String name, byte[] salt, byte[] hash) {}
+    private record Account(String firstName, String lastName, String gender, LocalDate dob,
+                           String address, String phone, byte[] salt, byte[] hash) {}
     private final ConcurrentHashMap<String, Account> accounts = new ConcurrentHashMap<>();
     private final SecureRandom random = new SecureRandom();
     private final String template;
@@ -56,13 +60,33 @@ public class Register {
     }
 
     @PostMapping(value = "/", params = "mode=register")
-    public String register(HttpSession session, @RequestParam String csrf, @RequestParam String name,
+    public String register(HttpSession session, @RequestParam String csrf,
+                           @RequestParam String firstName, @RequestParam String lastName,
+                           @RequestParam String gender, @RequestParam String dob,
+                           @RequestParam String address, @RequestParam String phone,
                            @RequestParam String email, @RequestParam String password,
                            @RequestParam String confirm) throws GeneralSecurityException {
         check(session, csrf);
         email = email.strip().toLowerCase(Locale.ROOT);
-        name = name.strip();
-        if (name.isEmpty() || name.length() > 80 || email.length() > 254 ||
+        firstName = firstName.strip();
+        lastName = lastName.strip();
+        address = address.strip();
+        phone = phone.strip();
+        if (firstName.isEmpty() || firstName.length() > 80 || lastName.isEmpty() || lastName.length() > 80)
+            return redirect(session, "register", "Enter your first and last name.");
+        if (!Set.of("Female", "Male", "Non-binary", "Other", "Prefer not to say").contains(gender))
+            return redirect(session, "register", "Choose a gender option.");
+        LocalDate birthDate;
+        try {
+            birthDate = LocalDate.parse(dob);
+            if (birthDate.getYear() < 1 || birthDate.isAfter(LocalDate.now()))
+                return redirect(session, "register", "Enter a valid date of birth.");
+        } catch (DateTimeParseException ex) {
+            return redirect(session, "register", "Enter a valid date of birth.");
+        }
+        if (address.isEmpty() || address.length() > 300 || !phone.matches("[+]?[0-9]{7,15}"))
+            return redirect(session, "register", "Enter an address and a phone number with 7 to 15 digits.");
+        if (email.length() > 254 ||
                 !email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+") ||
                 password.length() < 8 || password.length() > 128 || password.isBlank())
             return redirect(session, "register", "Enter a name, valid email and 8 to 128 character password.");
@@ -70,7 +94,8 @@ public class Register {
             return redirect(session, "register", "Passwords do not match.");
         byte[] salt = new byte[16];
         random.nextBytes(salt);
-        if (accounts.putIfAbsent(email, new Account(name, salt, hash(password, salt))) != null)
+        var account = new Account(firstName, lastName, gender, birthDate, address, phone, salt, hash(password, salt));
+        if (accounts.putIfAbsent(email, account) != null)
             return redirect(session, "register", "Email already registered. Please sign in.");
         return redirect(session, "login", "Account created. Please sign in.");
     }
@@ -86,7 +111,7 @@ public class Register {
             return redirect(session, "login", "Incorrect email or password.");
         request.changeSessionId();
         session.removeAttribute("csrf");
-        session.setAttribute("name", account.name());
+        session.setAttribute("name", account.firstName() + " " + account.lastName());
         return "redirect:/";
     }
 

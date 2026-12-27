@@ -1,85 +1,195 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@title | AIT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIT | Account</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top left,#d4eee9,transparent 60%),#f4f5f9;color:#162f39;font:16px/1.5 system-ui}
-main{background:white;padding:clamp(24px,5vw,44px);width:min(100%,450px);border-radius:24px;box-shadow:0 20px 70px #153c4517}
-header{font-weight:800;letter-spacing:2px;display:flex;align-items:center;gap:10px}
-header span{background:#087566;color:white;border-radius:12px;padding:5px 10px;font-size:20px}
-h1{letter-spacing:-1px;margin:24px 0 4px;font-size:30px}
-p{color:#536770;margin:0 0 20px;overflow-wrap:anywhere}
-fieldset{border:0;padding:0;margin:0;min-width:0}
-label{display:block;font-size:14px;font-weight:600;margin-top:15px}
-input,button{font:inherit;width:100%;border-radius:10px;padding:12px 14px}
-input{margin-top:6px;border:1px solid #bfced2;font-size:16px}
-:focus-visible{outline:3px solid #58c7b7;outline-offset:2px}
-button{background:#087566;color:white;border:none;font-weight:650;cursor:pointer;margin-top:24px}
-button:hover{background:#065d52}
-nav{display:flex;background:#edf3f3;border-radius:12px;padding:4px;margin-top:24px}
-nav button{margin:0;background:transparent;color:#536770}
-nav button:hover{background:#dceae8}
-nav button[aria-pressed=true]{color:white;background:#087566}
-aside:empty,.logout nav,body:not(.logout) .signed{display:none}
-aside{padding:12px;background:#edf5fa;border-radius:8px;font-size:14px}
+[hidden],body[data-mode=logout] nav,body:not([data-mode=logout]) .profile{display:none}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:4vh 3vw;background:radial-gradient(at top left,#e2dcff,transparent 60%),#f4f5fc;font:15px/1.45 "Segoe UI",sans-serif;color:#191939}
+main{width:min(100%,960px);display:grid;grid-template-columns:39% 61%;background:white;border-radius:28px;overflow:hidden;box-shadow:0 24px 80px #33296522;animation:drop .65s both}
+@keyframes drop{from{opacity:0;transform:translateY(-45px)}to{opacity:1;transform:none}}
+aside{position:relative;isolation:isolate;background:linear-gradient(165deg,#21134e,#5641bf 42%,#ee94b1 72%,#ffc595);color:white;padding:38px;overflow:hidden}
+.art{position:absolute;bottom:0;left:0;width:100%;max-height:62%;z-index:-1}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;letter-spacing:1px}
+aside h2{font-size:clamp(32px,4vw,46px);line-height:1.09;letter-spacing:-1.7px;margin:54px 0 0}
+section{padding:clamp(28px,4vw,56px);align-self:center;min-width:0}
+nav{display:flex;background:#f1f1f9;padding:5px;border-radius:14px;margin-bottom:26px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;font-weight:600;transition:.22s}
+nav button{flex:1;padding:10px;border-radius:10px;color:#61617b}
+nav button:hover{color:#5132cb;background:#e8e5ff}
+nav button[aria-pressed=true]{background:white;color:#5838ce;box-shadow:0 2px 7px #28215318}
+h1{font-size:32px;letter-spacing:-1px;margin:0}
+p{margin:4px 0 24px;color:#656580;overflow-wrap:anywhere}
+.notice:not(:empty){padding:12px;background:#f1edff;color:#503593;border-radius:10px}
+fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:16px}
+[data-mode=register] fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.control{display:flex;align-items:center;position:relative;color:#767591}
+.control svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.control>svg{position:absolute;left:13px;pointer-events:none}
+input,select{width:100%;min-width:0;border:1px solid #d9d9e8;border-radius:11px;padding:0 10px 0 41px;height:47px;color:#22213f;background:white;transition:.2s}
+select{cursor:pointer}
+input::placeholder{color:#85859b}
+input:hover,select:hover{border-color:#a093e6}
+input:focus,select:focus{outline:none;border-color:#6846de;box-shadow:0 0 0 4px #6846de17}
+.control:focus-within,.eye:hover{color:#5838ce}
+.eye{position:absolute;right:3px;padding:10px;display:grid}
+.eye[aria-pressed=true] svg{stroke:#5935ce}
+.secret{padding-right:43px}
+.submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:24px;padding:14px;background:linear-gradient(105deg,#6944e8,#5034c4);color:white;border-radius:12px;box-shadow:0 8px 18px #5135c42e}
+.submit:hover{transform:translateY(-2px);box-shadow:0 12px 22px #5135c44a}
+.submit:active{transform:translateY(0)}
+@media(max-width:850px){
+main{display:block;max-width:590px}
+aside{padding:20px 28px}
+aside h2{display:none}
+.art{max-height:none;width:185px;left:auto;right:0;bottom:-62px}
+}
+@media(max-width:520px){
+body{padding:12px}
+section{padding:24px 18px}
+[data-mode=register] fieldset{grid-template-columns:1fr}
+h1{font-size:28px}
+input,select{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<body class="@action">
+<body data-mode="@action">
 <main>
-<header><span aria-hidden="true">&#9650;</span> AIT</header>
-<nav aria-label="Account options">
-<button type="button" data-mode="login">Login</button>
-<button type="button" data-mode="register">Register</button>
-</nav>
-<h1>@title</h1>
-<p class="signed">Welcome, @name!</p>
-<aside role="status">@message</aside>
+<aside>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="white" d="M1 32 17 4h5L6 32zm10 0 13-23 12 23h-7l-5-10-6 10z"/></svg>AIT Portal</div>
+<h2>Welcome<br>to AIT.</h2>
+<svg class="art" viewBox="0 0 400 370" aria-hidden="true">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff9d8"/><stop offset="1" stop-color="#ffac91"/></linearGradient></defs>
+<g fill="#fff"><circle cx="70" cy="78" r="2"/><circle cx="347" cy="34" r="2"/><path d="M159 27l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></g>
+<circle cx="263" cy="157" r="105" fill="#ffdbbd" opacity=".13"/>
+<circle cx="263" cy="157" r="77" fill="url(#sun)"/>
+<path fill="#9462c0" d="M0 145Q72 103 153 168T315 152L400 117V370H0"/>
+<path fill="#6346b4" d="M0 207Q62 132 147 203T400 153V370H0"/>
+<path fill="#362588" d="M0 182Q96 208 174 258T400 198V370H0"/>
+<path fill="#21164f" d="M0 325Q63 272 154 284T400 241V370H0"/>
+<path fill="#bca1ff" d="M202 273Q339 304 205 328Q122 344 150 370H39Q31 335 180 318Q310 301 202 273"/>
+</svg>
+</aside>
+<section>
+<nav aria-label="Account options"><button data-tab="login">Login</button><button data-tab="register">Register</button></nav>
 <form method="post">
 <input type="hidden" name="mode" value="@action">
 <input type="hidden" name="csrf" value="@csrf">
+<h1>@title</h1>
+<p id="intro"></p>
+<p class="profile">Signed in as <strong>@name</strong></p>
+<p class="notice" role="status">@message</p>
 <fieldset @fields>
-<fieldset class="extra" @extra>
-<label>Full name<input name="name" autocomplete="name" maxlength="80" required></label>
+<div data-extra @extra>
+<label for="firstName">First name</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-2a8 6 0 0 1 16 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>
+<input id="firstName" name="firstName" required type="text" autocomplete="given-name" placeholder="First name" maxlength="80">
+</div>
+</div>
+<div data-extra @extra>
+<label for="lastName">Last name</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-2a8 6 0 0 1 16 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>
+<input id="lastName" name="lastName" required type="text" autocomplete="family-name" placeholder="Last name" maxlength="80">
+</div>
+</div>
+<div data-extra @extra>
+<label for="gender">Gender</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-2a8 6 0 0 1 16 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>
+<select id="gender" name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Other</option><option>Prefer not to say</option></select>
+</div>
+</div>
+<div data-extra @extra>
+<label for="dob">Date of birth</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3z M7 3v4m10-4v4M3 10h18"/></svg>
+<input id="dob" name="dob" required type="date" autocomplete="bday" placeholder="" min="0001-01-01">
+</div>
+</div>
+<div >
+<label for="email">Email address</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z M2 6l10 8 10-8"/></svg>
+<input id="email" name="email" required type="email" autocomplete="email" placeholder="you@gmail.com" maxlength="254">
+</div>
+</div>
+<div data-extra @extra>
+<label for="phone">Phone number</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 7q-1-4 3-4z"/></svg>
+<input id="phone" name="phone" required type="tel" autocomplete="tel" placeholder="+919876543210" maxlength="16" pattern="[+]?[0-9]{7,15}" title="7 to 15 digits with optional + prefix">
+</div>
+</div>
+<div class="wide" data-extra @extra>
+<label for="address">Address</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>
+<input id="address" name="address" required type="text" autocomplete="street-address" placeholder="House number, street, city, state, PIN code" maxlength="300">
+</div>
+</div>
+<div >
+<label for="password">Password</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4z M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
+<input id="password" name="password" required type="password" autocomplete="@password" placeholder="Enter password" minlength="8" maxlength="128" class="secret">
+<button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button></div>
+</div>
+<div data-extra @extra>
+<label for="confirm">Confirm password</label>
+<div class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4z M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
+<input id="confirm" name="confirm" required type="password" autocomplete="new-password" placeholder="Repeat password" maxlength="128" class="secret">
+<button type="button" class="eye" aria-label="Show confirm password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button></div>
+</div>
 </fieldset>
-<label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-<label>Password<input type="password" name="password" autocomplete="@password" minlength="8" maxlength="128" placeholder="At least 8 characters" required></label>
-<fieldset class="extra" @extra>
-<label>Confirm password<input type="password" name="confirm" autocomplete="new-password" maxlength="128" required></label>
-</fieldset>
-</fieldset>
-<button>@button</button>
+<button class="submit"><span>@button</span><span aria-hidden="true">→</span></button>
 </form>
+</section>
 </main>
 <script>
-const form = document.querySelector("form");
-const options = document.querySelectorAll("nav button");
+const form = document.querySelector('form');
+const fields = form.elements;
+const today = new Date();
+fields.dob.max = new Date(today - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
 function selectMode(mode) {
-    const signup = mode === "register";
-    document.body.className = mode;
-    form.elements.mode.value = mode;
-    for (const button of options) {
-        button.setAttribute("aria-pressed", button.dataset.mode === mode);
+    const signup = mode === 'register';
+    document.body.dataset.mode = fields.mode.value = mode;
+    for (const tab of document.querySelectorAll('[data-tab]')) {
+        tab.setAttribute('aria-pressed', tab.dataset.tab === mode);
     }
-    for (const fields of form.querySelectorAll(".extra")) {
-        fields.disabled = fields.hidden = !signup;
+    for (const row of form.querySelectorAll('[data-extra]')) {
+        row.hidden = !signup;
+        row.querySelector('input,select').disabled = !signup;
     }
-    form.elements.password.autocomplete = signup ? "new-password" : "current-password";
-    document.querySelector("h1").textContent = signup ? "Create account" : "Welcome back";
-    document.title = document.querySelector("h1").textContent + " | AIT";
-    form.querySelector("button").textContent = signup ? "Create account" : "Sign in";
+    form.querySelector('h1').textContent = signup ? 'Create account' : 'Welcome back';
+    form.querySelector('#intro').textContent = signup ? 'Fill in your details to join AIT.' : 'Sign in to your AIT account.';
+    fields.password.autocomplete = signup ? 'new-password' : 'current-password';
+    fields.password.placeholder = signup ? 'At least 8 characters' : 'Enter password';
+    form.querySelector('.submit span').textContent = signup ? 'Create account' : 'Sign in';
 }
-if (form.elements.mode.value !== "logout") {
-    selectMode(form.elements.mode.value);
-    for (const button of options) {
-        button.onclick = () => {
-            if (button.dataset.mode === form.elements.mode.value) return;
-            document.querySelector("aside").textContent = "";
-            form.reset();
-            selectMode(button.dataset.mode);
-        };
-    }
+
+if (fields.mode.value !== 'logout') selectMode(fields.mode.value);
+for (const tab of document.querySelectorAll('[data-tab]')) {
+    tab.onclick = () => {
+        if (tab.dataset.tab === fields.mode.value) return;
+        form.reset();
+        fields.confirm.setCustomValidity('');
+        for (const eye of form.querySelectorAll('.eye[aria-pressed=true]')) eye.click();
+        form.querySelector('.notice').textContent = '';
+        selectMode(tab.dataset.tab);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+            form.animate([{opacity:0, transform:'translateY(-24px)'},{opacity:1, transform:'none'}], {duration:400,easing:'ease-out'});
+    };
 }
+for (const eye of form.querySelectorAll('.eye')) {
+    eye.onclick = () => {
+        const input = eye.previousElementSibling;
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        eye.setAttribute('aria-pressed', visible);
+    };
+}
+form.oninput = () => {
+    fields.confirm.setCustomValidity(fields.confirm.value && fields.confirm.value !== fields.password.value ? 'Passwords do not match.' : '');
+};
 </script>
 </body>
 </html>
